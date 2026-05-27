@@ -1,37 +1,38 @@
-# chrome-history-recall
+# browser-history-recall
 
-A Claude Code skill that finds pages you've seen in Chrome but can't quite remember.
+A Claude Code skill that finds pages you've seen in your browser but can't quite remember.
 
 ## The problem
 
-You know the feeling: *"I saw a cool tool on X yesterday afternoon, but I didn't bookmark it, and I can't remember what it was called."* Chrome's built-in history search is fine when you remember a keyword — but most of the time you remember the *vibe*: the source ("saw it on Twitter"), a rough time ("Tuesday-ish"), what the page was about ("something with agents and GitHub repos"), or what you did there ("I signed up").
+You know the feeling: *"I saw a cool tool somewhere yesterday afternoon — was it a Hacker News thread? a tweet? a search result? — I didn't bookmark it, and I can't remember what it was called."* The built-in history search in browsers is fine when you remember a keyword — but most of the time you remember the *vibe*: a rough time, where you came from, what the page was about, what you did there.
 
-This skill teaches a Claude Code agent to combine those fragments into SQL queries against Chrome's local history database. Its standout move is **referrer-chain tracing** — when you remember the source but not the destination, it walks Chrome's visit graph to reconstruct the exact "saw it on X → clicked → landed here" path.
+This skill teaches a Claude Code agent to combine those fragments into SQL queries against your local browser history database. When you remember the source (whether that's HN, Reddit, a Discord link, a Google search, or a social feed) but not the destination, it walks the visit graph via `visits.from_visit` to reconstruct the exact "saw it somewhere → clicked → landed here" path.
 
-Works on Chrome, Edge, Brave, Arc, Vivaldi, Opera, Chromium — anything Chromium-based shares the same SQLite schema.
+Works on Chrome, Edge, Brave, Arc, Vivaldi, Opera, Chromium — anything Chromium-based shares the same SQLite history schema. Firefox and Safari use different schemas and aren't supported.
 
 ## Install
 
 Copy this prompt into your Claude Code session:
 
-> Install the skill from https://github.com/suenyiyang/chrome-history-recall into `~/.claude/skills/chrome-history-recall`.
+> Install the skill from https://github.com/suenyiyang/browser-history-recall into `~/.claude/skills/browser-history-recall`.
 
 The agent will run:
 
 ```bash
-git clone https://github.com/suenyiyang/chrome-history-recall ~/.claude/skills/chrome-history-recall
+git clone https://github.com/suenyiyang/browser-history-recall ~/.claude/skills/browser-history-recall
 ```
 
 Claude Code discovers the skill on the next prompt — no restart needed.
 
 ## Example prompts
 
-- "I saw a product on X yesterday — something about agents finding GitHub repos. Check my Chrome history."
-- "There was a dashboard I had open Friday morning, dark theme, lots of charts. Help me find it again."
+- "I saw a product yesterday — something about agents finding GitHub repos. Check my browser history."
 - "Find the page I clicked into from Hacker News last week — about Rust, I think."
-- "Which sites did I land on yesterday from a Google search?"
+- "Which sites did I land on yesterday from a Google search result?"
+- "There was a dashboard I had open Friday morning, dark theme, lots of charts. Help me find it again."
 - "I signed up for a SaaS tool sometime this week but forgot the name. Find it."
-- "Show me everything I clicked from Twitter on Saturday afternoon."
+- "Show me everything I clicked from Reddit on Saturday afternoon."
+- "What did I open after that long YouTube video I was watching last night?"
 
 ## How it works
 
